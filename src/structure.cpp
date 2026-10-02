@@ -4366,7 +4366,10 @@ std::vector<STRUCTURE_STATS *> fillStructureList(const WorldObjectState& objStat
 					    psBuilding->type == REF_RESOURCE_EXTRACTOR ||
 					    psBuilding->type == REF_RESEARCH ||
 					    psBuilding->type == REF_CYBORG_FACTORY ||
-					    psBuilding->type == REF_VTOL_FACTORY)
+						psBuilding->type == REF_VTOL_FACTORY ||
+						psBuilding->type == REF_FACTORY_MODULE ||
+						psBuilding->type == REF_POWER_MODULE ||
+						psBuilding->type == REF_RESEARCH_MODULE)
 					{
 						continue;
 					}
