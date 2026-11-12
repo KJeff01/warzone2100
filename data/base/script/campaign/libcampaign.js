@@ -101,6 +101,7 @@ const CAM_THE_COLLECTIVE = 2;
 const CAM_NEXUS = 3;
 const CAM_SCAV_6 = 6;
 const CAM_SCAV_7 = 7;
+const CAM_FEATURE_PLAYER = 12; // Map features are assigned this number to their player value.
 
 const __CAM_MAX_PLAYERS = 8;
 const __CAM_TICKS_PER_FRAME = 100;
@@ -346,6 +347,7 @@ const CAM_PATROL_RANDOM = 0;
 const CAM_PATROL_CYCLE = 1;
 var __camGroupInfo;
 const __CAM_TARGET_TRACKING_RADIUS = 7;
+const __CAM_ADDITIONAL_SCAN_RADIUS = 12;
 const __CAM_PLAYER_BASE_RADIUS = 20;
 const __CAM_DEFENSE_RADIUS = 4;
 const __CAM_CLOSE_RADIUS = 2;
