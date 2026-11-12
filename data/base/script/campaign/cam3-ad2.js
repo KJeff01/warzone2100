@@ -28,6 +28,7 @@ const mis_nexusResClassic = [
 	"R-Sys-Sensor-Upgrade01", "R-Sys-NEXUSrepair", "R-Wpn-Flamer-Damage06",
 	"R-Sys-NEXUSsensor",
 ];
+const lassatBoundLine = "lassat_bound_line"; // Label string for showing the lassat blast area limits.
 const mis_vtolPositions = [
 	"vtolAppearPosW", "vtolAppearPosE",
 ];
@@ -156,7 +157,17 @@ function insaneTransporterAttack()
 	camSendGenericSpawn(CAM_REINFORCE_TRANSPORT, CAM_NEXUS, CAM_REINFORCE_CONDITION_NONE, location, units, limits.minimum, limits.maxRandom);
 }
 
-// Explode trucks to significantly reduce chances of gaming the lassat.
+function showLassatBounds()
+{
+	if (Math.floor(mapLimit) >= 1)
+	{
+		hackMarkTiles(); // Note: this wipes out all marked tiles including the debug mode ones.
+		addLabel({type: AREA, x: 0, y: Math.floor(mapLimit) - 1, x2: mapWidth, y2: Math.floor(mapLimit)}, lassatBoundLine);
+		hackMarkTiles(lassatBoundLine);
+	}
+}
+
+// Target trucks to significantly reduce chances of gaming the lassat.
 function destroyTrucksInBlastZone()
 {
 	const IGNORE_LIMIT = 240;
@@ -172,7 +183,7 @@ function destroyTrucksInBlastZone()
 		const obj = objects[i];
 		if (obj.type === DROID && obj.droidType === DROID_CONSTRUCT)
 		{
-			camSafeRemoveObject(obj, true);
+			fireWeaponAtObj("LasSat", obj, CAM_HUMAN_PLAYER);
 		}
 	}
 }
@@ -253,6 +264,7 @@ function vaporizeTarget()
 				mapLimit += 0.33; //sector clear; move closer
 			}
 		}
+		showLassatBounds();
 		laserSatFuzzyStrike(target);
 	}
 	else
@@ -333,6 +345,7 @@ function eventResearched(research, structure, player)
 			{
 				winFlag = true;
 				camSetObjectiveState("codes", "done");
+				hackMarkTiles(); // Needed to clear tiles when going to next mission.
 			}
 		}
 	}

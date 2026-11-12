@@ -236,7 +236,7 @@ function __camIsValidLeftover(obj)
 {
 	if (camPlayerMatchesFilter(obj.player, ENEMIES))
 	{
-		if (obj.type === STRUCTURE && obj.stattype === WALL)
+		if (obj.type === STRUCTURE && obj.stattype === WALL && obj.status === BUILT)
 		{
 			return true;
 		}
@@ -258,11 +258,10 @@ function __camShouldDestroyLeftover(objInfo, basePlayer)
 	{
 		return false;
 	}
-	return (objInfo.type === STRUCTURE &&
-		object.status === BUILT &&
-		__camIsValidLeftover(object) &&
-		(!camDef(basePlayer) ||
-		(camDef(basePlayer) && camPlayerMatchesFilter(objInfo.player, basePlayer))));
+	return (__camIsValidLeftover(object) &&
+		(!camDef(basePlayer) || // generic whole base
+		camPlayerMatchesFilter(objInfo.player, basePlayer) || // specific base
+		(objInfo.player === CAM_FEATURE_PLAYER))); // Always blow up valid features regardless of player
 }
 
 function __camCheckBaseEliminated(group)
@@ -282,10 +281,14 @@ function __camCheckBaseEliminated(group)
 		}
 		if (camDef(bi.cleanup))
 		{
-			const objects = enumArea(bi.cleanup, ENEMIES, false);
+			const objects = enumArea(bi.cleanup, ENEMIES, false); // Use ALL_PLAYERS to scan everything to pull in features if wanted.
 			for (let i = 0, len = objects.length; i < len; ++i)
 			{
 				const object = objects[i];
+				if (object.type === DROID || object.player === CAM_HUMAN_PLAYER)
+				{
+					continue;
+				}
 				const objInfo = {
 					type: object.type,
 					player: object.player,
