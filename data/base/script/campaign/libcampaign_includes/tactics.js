@@ -207,6 +207,7 @@ function __camPickTarget(group)
 	let targets = [];
 	const gi = __camGroupInfo[group];
 	const droids = enumGroup(group);
+	const __WALL_PREF_ON = (camDef(tweakOptions.lowWallPreference) && tweakOptions.lowWallPreference);
 	const __LOW_WALL = (camDef(gi.data.lowWallPriority) && gi.data.lowWallPriority);
 	__camFindGroupAvgCoordinate(group);
 	switch (gi.order)
@@ -258,7 +259,7 @@ function __camPickTarget(group)
 				}
 			}
 			const dr = droids[0];
-			if (__LOW_WALL || gi.data.isVtolGroup)
+			if (__WALL_PREF_ON && (__LOW_WALL || gi.data.isVtolGroup))
 			{
 				targets = targets.filter((obj) => ( propulsionCanReach(dr.propulsion, dr.x, dr.y, obj.x, obj.y) && (obj.type !== STRUCTURE || obj.stattype !== WALL) ));
 				if (targets.length === 0)
@@ -325,7 +326,8 @@ function __camPickTarget(group)
 	}
 	targets.sort(__camDistToGroupAverage);
 	let target = targets[0];
-	if ((__LOW_WALL || gi.data.isVtolGroup) && target.type === STRUCTURE && target.stattype === WALL)
+	if ((__WALL_PREF_ON && (__LOW_WALL || gi.data.isVtolGroup)) &&
+		(target.type === STRUCTURE && target.stattype === WALL))
 	{
 		for (let i = 0, len = targets.length; i < len; ++i)
 		{
@@ -651,8 +653,9 @@ function __camTacticsTickForGroup(group)
 		{
 			let closeByObj;
 			const __ARTILLERY_LIKE = (droid.isCB || droid.hasIndirect || droid.isSensor);
+			const __WALL_PREF_ON = (camDef(tweakOptions.lowWallPreference) && tweakOptions.lowWallPreference);
 			const __LOW_WALL = (camDef(gi.data.lowWallPriority) && gi.data.lowWallPriority);
-			const __LARGE_SCAN = (__LOW_WALL && __VTOL_UNIT); // Tweak option here can enhance the target behavior more.
+			const __LARGE_SCAN = (__WALL_PREF_ON && __LOW_WALL && __VTOL_UNIT);
 			let closeBy = enumRange(droid.x, droid.y, __camScanRange(gi.order, droid.droidType, __LARGE_SCAN), CAM_HUMAN_PLAYER, __TRACK);
 			let nothingButWallsNearby = false;
 			if (closeBy.length > 0)
@@ -660,7 +663,8 @@ function __camTacticsTickForGroup(group)
 				__camFindGroupAvgCoordinate(group);
 				closeBy.sort(__camDistToGroupAverage);
 				closeByObj = closeBy[0];
-				if ((__LOW_WALL || gi.data.isVtolGroup) && closeByObj.type === STRUCTURE && closeByObj.stattype === WALL)
+				if ((__WALL_PREF_ON && (__LOW_WALL || gi.data.isVtolGroup)) &&
+					(closeByObj.type === STRUCTURE && closeByObj.stattype === WALL))
 				{
 					for (let i = 0, len = closeBy.length; i < len; ++i)
 					{
@@ -704,7 +708,7 @@ function __camTacticsTickForGroup(group)
 			}
 			else
 			{
-				const __VTOL_SHOULD_MOVE = ((__LOW_WALL || gi.data.isVtolGroup) && __VTOL_UNIT && nothingButWallsNearby);
+				const __VTOL_SHOULD_MOVE = ((__WALL_PREF_ON && (__LOW_WALL || gi.data.isVtolGroup)) && __VTOL_UNIT && nothingButWallsNearby);
 				const __OLD_MOVE_CONDITION = !(__ARTILLERY_LIKE || __VTOL_UNIT);
 				if (__DEFENDING || __VTOL_SHOULD_MOVE || __OLD_MOVE_CONDITION)
 				{

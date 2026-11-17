@@ -95,6 +95,11 @@
             "id": "noCommander",
             "default": false,
             "userEditable": true
+        },
+        {
+            "id": "lowWallPreference",
+            "default": false,
+            "userEditable": true
         }
     ],
     "customTweakOptions": [
