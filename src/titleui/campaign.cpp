@@ -442,6 +442,13 @@ std::vector<WzCampaignTweakOptionSetting> buildTweakOptionSettings(optional<WzCa
 		false, true
 	);
 
+	results.emplace_back(
+		"lowWallPreference",
+		_("Low Wall Preference"),
+		_("Enemy aerial units will be less interested in wall-like structures."),
+		false, true
+	);
+
 	if (modInfo.has_value())
 	{
 		for (auto it = results.begin(); it != results.end(); )
