@@ -1652,7 +1652,7 @@ static bool intSetSystemForm(COMPONENT_STATS *psStats)
 	{
 		/* Add the bar graphs */
 		sBarInit.id = IDDES_REPAIRPOINTS;
-		sBarInit.pTip = _("Build Points");
+		sBarInit.pTip = _("Repair Points");
 		sBarInit.iRange = findMax(
 			repairIterator(),
 			[=](COMPONENT_STATS &stats) { return repairPoints((REPAIR_STATS&)stats, selectedPlayer); }
@@ -1667,7 +1667,7 @@ static bool intSetSystemForm(COMPONENT_STATS *psStats)
 
 		/* Add the labels */
 		sLabInit.id = IDDES_REPAIRPTLAB;
-		sLabInit.pTip = _("Build Points");
+		sLabInit.pTip = _("Repair Points");
 		sLabInit.UserData = IMAGE_DES_BUILDRATE;
 		if (!widgAddLabel(psWScreen, &sLabInit))
 		{
