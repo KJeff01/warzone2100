@@ -2054,7 +2054,7 @@
 				"filterParameter": "Id",
 				"filterValue": "LightRepair1",
 				"parameter": "RepairPoints",
-				"value": 50
+				"value": 70
 			}
 		],
 		"statID": "A0RepairCentre3",
@@ -2081,7 +2081,7 @@
 				"filterParameter": "Id",
 				"filterValue": "LightRepair1",
 				"parameter": "RepairPoints",
-				"value": 50
+				"value": 65
 			}
 		],
 		"statID": "A0RepairCentre3",
@@ -2109,7 +2109,7 @@
 				"filterParameter": "Id",
 				"filterValue": "LightRepair1",
 				"parameter": "RepairPoints",
-				"value": 50
+				"value": 65
 			}
 		],
 		"statID": "A0RepairCentre3",
@@ -4353,7 +4353,7 @@
 				"filterParameter": "Id",
 				"filterValue": "LightRepair1",
 				"parameter": "RepairPoints",
-				"value": 50
+				"value": 70
 			}
 		],
 		"statID": "A0RepairCentre3",
@@ -4380,7 +4380,7 @@
 				"filterParameter": "Id",
 				"filterValue": "LightRepair1",
 				"parameter": "RepairPoints",
-				"value": 50
+				"value": 65
 			}
 		],
 		"statID": "A0RepairCentre3",
@@ -4408,7 +4408,7 @@
 				"filterParameter": "Id",
 				"filterValue": "LightRepair1",
 				"parameter": "RepairPoints",
-				"value": 50
+				"value": 65
 			}
 		],
 		"statID": "A0RepairCentre3",

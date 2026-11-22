@@ -853,7 +853,7 @@
 		"numAttackRuns": 1,
 		"numExplosions": 2,
 		"numRounds": 6,
-		"periodicalDamage": 100,
+		"periodicalDamage": 90,
 		"periodicalDamageRadius": 192,
 		"periodicalDamageTime": 100,
 		"periodicalDamageWeaponClass": "HEAT",
