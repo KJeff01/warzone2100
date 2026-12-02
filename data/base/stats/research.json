@@ -3996,9 +3996,6 @@
 		"id": "R-Defense-WallTower-HPVcannon",
 		"msgName": "RES_WT13_HPV",
 		"name": "Hyper Velocity Cannon Hardpoint",
-		"redStructures": [
-			"WallTower04"
-		],
 		"requiredResearch": [
 			"R-Wpn-Cannon4AMk1",
 			"R-Defense-WallTower04"
@@ -5305,6 +5302,125 @@
 		"subgroupIconID": "IMAGE_RES_GRPDAM",
 		"techCode": 1
 	},
+	"R-Wpn-Cannon-Heavy-Splash01": {
+		"iconID": "IMAGE_RES_WEAPONTECH",
+		"id": "R-Wpn-Cannon-Heavy-Splash01",
+		"msgName": "RES_W_CN_S1",
+		"name": "Heavy Cannon High-Yield Explosives",
+		"requiredResearch": [
+			"R-Wpn-Cannon4AMk1"
+		],
+		"researchPoints": 6000,
+		"researchPower": 187,
+		"results": [
+			{
+				"class": "Weapon",
+				"filterParameter": "Id",
+				"filterValue": "Cannon375mmMk1",
+				"parameter": "RadiusDamage",
+				"value": 50
+			},
+			{
+				"class": "Weapon",
+				"filterParameter": "Id",
+				"filterValue": "Cannon375mm-VTOL",
+				"parameter": "RadiusDamage",
+				"value": 50
+			}
+		],
+		"statID": "Cannon375mmMk1",
+		"subgroupIconID": "IMAGE_RES_GRPDAM"
+	},
+	"R-Wpn-Cannon-Heavy-Splash02": {
+		"iconID": "IMAGE_RES_WEAPONTECH",
+		"id": "R-Wpn-Cannon-Heavy-Splash02",
+		"name": "Heavy Cannon High-Yield Explosives Mk2",
+		"requiredResearch": [
+			"R-Wpn-Cannon-Heavy-Splash01",
+			"R-Wpn-Cannon-Damage06"
+		],
+		"researchPoints": 7200,
+		"researchPower": 225,
+		"results": [
+			{
+				"class": "Weapon",
+				"filterParameter": "Id",
+				"filterValue": "Cannon375mmMk1",
+				"parameter": "RadiusDamage",
+				"value": 50
+			},
+			{
+				"class": "Weapon",
+				"filterParameter": "Id",
+				"filterValue": "Cannon375mm-VTOL",
+				"parameter": "RadiusDamage",
+				"value": 50
+			}
+		],
+		"statID": "Cannon375mmMk1",
+		"subgroupIconID": "IMAGE_RES_GRPDAM",
+		"techCode": 1
+	},
+	"R-Wpn-Cannon-Heavy-Splash03": {
+		"iconID": "IMAGE_RES_WEAPONTECH",
+		"id": "R-Wpn-Cannon-Heavy-Splash03",
+		"name": "Heavy Cannon High-Yield Explosives Mk3",
+		"requiredResearch": [
+			"R-Wpn-Cannon-Damage07",
+			"R-Wpn-Cannon-Heavy-Splash02"
+		],
+		"researchPoints": 8400,
+		"researchPower": 262,
+		"results": [
+			{
+				"class": "Weapon",
+				"filterParameter": "Id",
+				"filterValue": "Cannon375mmMk1",
+				"parameter": "RadiusDamage",
+				"value": 50
+			},
+			{
+				"class": "Weapon",
+				"filterParameter": "Id",
+				"filterValue": "Cannon375mm-VTOL",
+				"parameter": "RadiusDamage",
+				"value": 50
+			}
+		],
+		"statID": "Cannon375mmMk1",
+		"subgroupIconID": "IMAGE_RES_GRPDAM",
+		"techCode": 1
+	},
+	"R-Wpn-Cannon-Heavy-Radius01": {
+		"iconID": "IMAGE_RES_WEAPONTECH",
+		"id": "R-Wpn-Cannon-Heavy-Radius01",
+		"msgName": "RES_W_CN_RAD1",
+		"name": "Heavy Cannon Blast Area Expansion",
+		"requiredResearch": [
+			"R-Wpn-Cannon-Heavy-Splash03",
+			"R-Wpn-Cannon-Damage08"
+		],
+		"researchPoints": 7200,
+		"researchPower": 225,
+		"results": [
+			{
+				"class": "Weapon",
+				"filterParameter": "Id",
+				"filterValue": "Cannon375mmMk1",
+				"parameter": "Radius",
+				"value": 33
+			},
+			{
+				"class": "Weapon",
+				"filterParameter": "Id",
+				"filterValue": "Cannon375mm-VTOL",
+				"parameter": "Radius",
+				"value": 33
+			}
+		],
+		"statID": "Cannon375mmMk1",
+		"subgroupIconID": "IMAGE_RES_GRPDAM"
+	},
 	"R-Wpn-Cannon-ROF01": {
 		"iconID": "IMAGE_RES_WEAPONTECH",
 		"id": "R-Wpn-Cannon-ROF01",
@@ -5401,10 +5517,6 @@
 		"keyTopic": 1,
 		"msgName": "RES_W_CN_4A",
 		"name": "Hyper Velocity Cannon",
-		"redComponents": [
-			"Cannon375mmMk1",
-			"Cannon375mm-VTOL"
-		],
 		"requiredResearch": [
 			"R-Wpn-Cannon3Mk1"
 		],
@@ -7041,6 +7153,7 @@
 		"msgName": "RES_WT15_RL2",
 		"name": "Rail Gun Hardpoint",
 		"redStructures": [
+			"WallTower04",
 			"Wall-VulcanCan",
 			"WallTower-HPVcannon"
 		],
@@ -9733,6 +9846,8 @@
 		"msgName": "RES_W_RAIL1",
 		"name": "Needle Gun",
 		"redComponents": [
+			"Cannon375mmMk1",
+			"Cannon375mm-VTOL",
 			"Cannon4AUTOMk1",
 			"Cannon4AUTO-VTOL",
 			"Cannon5VulcanMk1",

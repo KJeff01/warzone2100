@@ -835,6 +835,17 @@
 			"All cannons upgraded automatically"
 		]
 	},
+	"RES_W_CN_RAD1": {
+		"id": "RES_W_CN_S1",
+		"imdName": "MICAPSUL.PIE",
+		"sequenceName": "res_weapons.ogg",
+		"text": [
+			"Heavy Cannon Splash Area Upgrade",
+			"High Explosive Heavy Cannon Rounds",
+			"Increases Heavy Cannon splash area size",
+			"All heavy cannon tank classes upgraded automatically"
+		]
+	},
 	"RES_W_CN_ROF4": {
 		"id": "RES_W_CN_ROF4",
 		"imdName": "MICAPSUL.PIE",

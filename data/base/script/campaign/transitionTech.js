@@ -128,12 +128,12 @@ const mis_betaResearchNew = [
 	"R-Defense-WallTower-HPVcannon", "R-Defense-WallTower-HvyA-Trocket", "R-Sys-VTOLCBS-Turret01",
 	"R-Wpn-AAGun04", "R-Wpn-AAGun-Damage03", "R-Defense-AASite-QuadRotMg",
 	"R-Cyborg-Wpn-Cannon02", "R-Cyborg-Wpn-Rocket02", "R-Wpn-Mortar-ROF04", "R-Wpn-Mortar-Acc03",
-	"R-Wpn-Mini-Rocket-Artillery-ROF02",
+	"R-Wpn-Mini-Rocket-Artillery-ROF02", "R-Wpn-Cannon-Heavy-Splash01",
 
 	// 9
 	"R-Wpn-Cannon5", "R-Wpn-RocketSlow-Damage06", "R-Defense-Wall-VulcanCan",
 	"R-Wpn-Cannon-Damage06", "R-Wpn-RocketSlow-ROF03", "R-Wpn-Cannon-ROF03",
-	"R-Wpn-MG-Damage08", "R-Wpn-Bomb-Damage02",
+	"R-Wpn-MG-Damage08", "R-Wpn-Bomb-Damage02", "R-Wpn-Cannon-Heavy-Splash02",
 
 	// 10
 	"R-Vehicle-Body09", "R-Wpn-HvyHowitzer", "R-Defense-HvyHowitzer", "R-Vehicle-Metals06",
@@ -152,11 +152,12 @@ const mis_gammaResearchNew = [
 	"R-Wpn-Howitzer03-Rot", "R-Wpn-MG-Damage09", "R-Struc-Power-Upgrade02", "R-Sys-Engineering03",
 	"R-Wpn-Cannon-Damage07", "R-Wpn-AAGun-Damage04", "R-Defense-WallUpgrade07", "R-Struc-Materials09",
 	"R-Defense-RotHow", "R-Wpn-Howitzer-Damage04", "R-Wpn-Flamer-ROF04", "R-Wpn-RocketSlow-ROFRR01",
-	"R-Wpn-Mortar-Damage08", "R-Wpn-Mini-Rocket-Artillery-ROF03",
+	"R-Wpn-Mortar-Damage08", "R-Wpn-Mini-Rocket-Artillery-ROF03", "R-Wpn-Cannon-Heavy-Splash03",
+
 
 	// 2
 	"R-Wpn-Cannon-Damage08", "R-Wpn-AAGun-Damage05", "R-Wpn-Howitzer-Damage05",
-	"R-Defense-WallUpgrade08", "R-Wpn-Mortar-Damage09",
+	"R-Defense-WallUpgrade08", "R-Wpn-Mortar-Damage09", "R-Wpn-Cannon-Heavy-Radius01",
 
 	// 3
 	"R-Struc-Research-Upgrade07", "R-Wpn-Laser01", "R-Vehicle-Body03",

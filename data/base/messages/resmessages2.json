@@ -846,6 +846,17 @@
 			"All Mini-Rocket Artillery upgraded automatically"
 		]
 	},
+	"RES_W_CN_S1": {
+		"id": "RES_W_CN_S1",
+		"imdName": "MICAPSUL.PIE",
+		"sequenceName": "res_weapons.ogg",
+		"text": [
+			"Heavy Cannon Upgrade",
+			"High Explosive Heavy Cannon Rounds",
+			"Increases Heavy Cannon splash damage",
+			"All heavy cannon tank classes upgraded automatically"
+		]
+	},
 	"RES_W_SRK_D4": {
 		"id": "RES_W_SRK_D4",
 		"imdName": "MICAPSUL.PIE",
