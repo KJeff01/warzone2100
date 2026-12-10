@@ -78,7 +78,7 @@ camAreaEvent("LandingZoneTrigger", function()
 	camSetStandardWinLossConditions(CAM_VICTORY_OFFWORLD, cam_levels.alpha9.pre, {
 		area: "RTLZ",
 		message: "C1-4_LZ",
-		reinforcements: camMinutesToSeconds(1.5), // changes!
+		reinforcements: camMinutesToSeconds((tweakOptions.changeReinforcementTimer) ? 2.5 : 1.5), // changes!
 		retlz: true
 	});
 

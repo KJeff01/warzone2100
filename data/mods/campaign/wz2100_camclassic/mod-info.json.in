@@ -100,6 +100,11 @@
             "id": "lowWallPreference",
             "default": false,
             "userEditable": true
+        },
+        {
+            "id": "changeReinforcementTimer",
+            "default": false,
+            "userEditable": true
         }
     ],
     "customTweakOptions": [
