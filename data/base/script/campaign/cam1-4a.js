@@ -73,12 +73,13 @@ camAreaEvent("LandingZoneTrigger", function()
 	const lz = getObject("LandingZone2"); // will override later
 	setNoGoArea(lz.x, lz.y, lz.x2, lz.y2, CAM_HUMAN_PLAYER);
 
+	const LZ_INC = (camDef(tweakOptions.changeReinforcementTimer) && tweakOptions.changeReinforcementTimer)) ? 1 : 0;
 	// Give extra 40 minutes.
 	camSetMissionTimer(camChangeOnDiff(camMinutesToSeconds((tweakOptions.classicTimers) ? 30 : 40)) + getMissionTime());
 	camSetStandardWinLossConditions(CAM_VICTORY_OFFWORLD, cam_levels.alpha9.pre, {
 		area: "RTLZ",
 		message: "C1-4_LZ",
-		reinforcements: camMinutesToSeconds(1.5), // changes!
+		reinforcements: camMinutesToSeconds((camDef(tweakOptions.changeReinforcementTimer) && tweakOptions.changeReinforcementTimer) ? 2.5 : 1.5), // changes!
 		retlz: true
 	});
 

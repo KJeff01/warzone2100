@@ -1743,6 +1743,13 @@ static std::vector<WzCampaignTweakOptionSetting> buildTweakOptionSettings(option
 		false, true
 	);
 
+	results.emplace_back(
+		"changeReinforcementTimer",
+		_("Change Reinforcement Timer"),
+		_("Transporter reinforcement time changes based on unit body and propulsion choices (once the first medium size body becomes available)."),
+		false, true
+	);
+
 	if (modInfo.has_value())
 	{
 		for (auto it = results.begin(); it != results.end(); )

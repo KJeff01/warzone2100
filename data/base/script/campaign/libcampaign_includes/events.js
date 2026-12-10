@@ -290,6 +290,88 @@ function cam_eventTransporterLanded(transport)
 	}
 }
 
+function eventTransporterLaunch(transporter)
+{
+	if ((transporter.player !== CAM_HUMAN_PLAYER) ||
+		(camDef(tweakOptions.changeReinforcementTimer) && !tweakOptions.changeReinforcementTimer) ||
+		(__camWinLossCallback === CAM_VICTORY_TIMEOUT || __camWinLossCallback === CAM_VICTORY_PRE_OFFWORLD) ||
+		(__camVictoryData.reinforcements < 0) ||
+		(!getResearch("R-Vehicle-Body05", CAM_HUMAN_PLAYER).done)) // Easy way to delay this feature until the player has the Cobra body researched.
+	{
+		return;
+	}
+	const cargoUnits = enumCargo(transporter);
+	const __CARGO_LENGTH = cargoUnits.length;
+	if (!__CARGO_LENGTH)
+	{
+		return;
+	}
+	const __SCALE = 10000;
+	const __CARGO_FACTOR = 200;
+	const __MIN_TIME = 10; // Transporter will appear on map when less than ten seconds are remaining.
+	const __MAX_TIME = __camVictoryData.reinforcements * 1.5;
+	const bodyWeights = [
+		{statName: "CyborgLightBody", weight: 200, tier: 2000}, // Cyborg
+		{statName: "Body4ABT", weight: 400, tier: 2000}, // Bug
+		{statName: "Body1REC", weight: 800, tier: 2500}, // Viper
+		{statName: "Body2SUP", weight: 1300, tier: 3000}, // Leopard
+		{statName: "Body3MBT", weight: 1600, tier: 3500}, // Retaliation
+		{statName: "Body8MBT", weight: 2000, tier: 4500}, // Scorpion
+		{statName: "Body5REC", weight: 2500, tier: 5000}, // Cobra
+		{statName: "Body6SUPP", weight: 3100, tier: 5500}, // Panther
+		{statName: "Body7ABT", weight: 3500, tier: 6000}, // Retribution
+		{statName: "Body12SUP", weight: 5000, tier: 9500}, // Mantis
+		{statName: "Body11ABT", weight: 6000, tier: 10000}, // Python
+		{statName: "Body9REC", weight: 7000, tier: 10500}, // Tiger
+		{statName: "Body10MBT", weight: 8000, tier: 11000}, // Vengeance
+	];
+    const propWeights = [
+		{statName: "CyborgLegs", weight: 0},
+		{statName: "wheeled", weight: 0},
+		{statName: "hover", weight: 800},
+		{statName: "HalfTrack", weight: 1500},
+		{statName: "V-Tol", weight: 2300},
+		{statName: "tracked", weight: 3500},
+	];
+	let complexity = 0;
+	const __ROOKIE_REWARD = -300;
+	const __EXTRA_UNITS = Math.min(__CARGO_LENGTH - 1, 4);
+	const __SMALL_LOAD_DILUTION = 7000 + (__EXTRA_UNITS * 750);
+	const __DEFAULT_WEIGHT = 0;
+    cargoUnits.forEach(unit => {
+		let bodyWeight =  __DEFAULT_WEIGHT;
+		let tierWeight =  __DEFAULT_WEIGHT;
+		let propWeight =  __DEFAULT_WEIGHT;
+		// Time reduction rewards for rookies and system units that can't gain rank like repairs or trucks.
+		const __REDUCTION = ((Math.floor(unit.experience) < camGetRankThreshold("green")) ? __ROOKIE_REWARD : 0);
+		for (let i = 0, len = bodyWeights.length; i < len; ++i)
+		{
+			if (unit.body.includes(bodyWeights[i].statName))
+			{
+				bodyWeight = bodyWeights[i].weight;
+				tierWeight = bodyWeights[i].tier;
+				break;
+			}
+		}
+		for (let i = 0, len = propWeights.length; i < len; ++i)
+		{
+			if (unit.propulsion.includes(propWeights[i].statName))
+			{
+				propWeight = propWeights[i].weight;
+				break;
+			}
+		}
+	   const __ADJUSTED_BODY_WEIGHT = Math.floor((bodyWeight * __SMALL_LOAD_DILUTION) / __SCALE);
+	   // Things to consider improving:
+	   // 1. Mixing 1-3 Heavy Tracked units with a majority super small unit composition can make the heavy units appear faster than just themselves.
+	   // 2. Probably a good idea to adjust if long range Howitzer/Rocket/Missile are on small bodies?
+	   complexity += Math.max(0, __ADJUSTED_BODY_WEIGHT + Math.floor(Math.max(1, (propWeight * tierWeight)) / __SCALE) + __REDUCTION + (__CARGO_FACTOR * __CARGO_LENGTH));
+    });
+	const __RESULT = Math.floor(Math.max(1, (__camVictoryData.reinforcements * complexity)) / (__CARGO_LENGTH * __SCALE));
+	const __FINAL_RESULT = Math.min(Math.max(__RESULT, __MIN_TIME), __MAX_TIME);
+	setReinforcementTime(__FINAL_RESULT);
+}
+
 function cam_eventMissionTimeout()
 {
 	if (__camDefeatOnTimeout)
