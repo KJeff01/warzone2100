@@ -290,6 +290,21 @@ function cam_eventTransporterLanded(transport)
 	}
 }
 
+function eventTransporterLaunch(transporter)
+{
+	__camTransporterReinforcementTimeUpdate(transporter);
+}
+
+function eventTransporterEmbarked(transporter)
+{
+	__camTransporterReinforcementTimeUpdate(transporter);
+}
+
+function eventTransporterDisembarked(transporter)
+{
+	__camTransporterReinforcementTimeUpdate(transporter);
+}
+
 function cam_eventMissionTimeout()
 {
 	if (__camDefeatOnTimeout)
