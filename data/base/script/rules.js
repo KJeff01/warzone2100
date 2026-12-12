@@ -284,6 +284,10 @@ function setLimits()
 	setDroidLimit(selectedPlayer, ((tweakOptions.noCommander) ? 0 : 10), DROID_COMMAND);
 	setDroidLimit(selectedPlayer, 15, DROID_CONSTRUCT);
 
+	if (tweakOptions.repairFacilityLimit)
+	{
+		setStructureLimits("A0RepairCentre3", 1, 0);
+	}
 	for (let i = 0; i < maxPlayers; ++i)
 	{
 		setStructureLimits("A0PowerGenerator", 5, i);
