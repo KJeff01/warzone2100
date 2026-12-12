@@ -1750,6 +1750,13 @@ static std::vector<WzCampaignTweakOptionSetting> buildTweakOptionSettings(option
 		false, true
 	);
 
+	results.emplace_back(
+		"repairFacilityLimit",
+		_("1 Repair Facility Limit"),
+		_("Limited to 1 Repair Facility. Captures the feel of v1.10 micro-AI behavior locking repairing to the first one built."),
+		false, true
+	);
+
 	if (modInfo.has_value())
 	{
 		for (auto it = results.begin(); it != results.end(); )

@@ -105,6 +105,11 @@
             "id": "changeReinforcementTimer",
             "default": false,
             "userEditable": true
+        },
+        {
+            "id": "repairFacilityLimit",
+            "default": false,
+            "userEditable": true
         }
     ],
     "customTweakOptions": [
