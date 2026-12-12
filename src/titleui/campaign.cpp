@@ -463,6 +463,27 @@ std::vector<WzCampaignTweakOptionSetting> buildTweakOptionSettings(optional<WzCa
 		false, true
 	);
 
+	results.emplace_back(
+		"forceTypeOnePropulsion",
+		_("Type I Enemy Propulsions"),
+		_("Gamma campaign becomes easier by forcing the base first-tier propulsions on spawned/produced units."),
+		false, true
+	);
+
+	results.emplace_back(
+		"forceTypeTwoPropulsion",
+		_("Type II Enemy Propulsions"),
+		_("Alpha and Beta campaign become harder by forcing second-tier propulsions on spawned/produced units."),
+		false, true
+	);
+
+	results.emplace_back(
+		"forceTypeThreePropulsion",
+		_("Type III Enemy Propulsions"),
+		_("Every campaign becomes unforgiving by forcing third-tier Propulsions on spawned/produced units. Be very careful if using higher difficulties."),
+		false, true
+	);
+
 	if (modInfo.has_value())
 	{
 		for (auto it = results.begin(); it != results.end(); )
