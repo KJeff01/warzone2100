@@ -136,6 +136,7 @@ function cam_eventStartLevel()
 	__camObjectiveIds = [];
 	__camObjectiveStates = {};
 	__camExpLevel = 0;
+	__camTransporterTimeSnapshot = 0;
 	__camSetupPropulsionLimits(); //disable the propulsion changer by default
 	__camAiPowerReset(); //grant power to the AI
 	setTimer("__camSpawnVtols", camSecondsToMilliseconds(0.5));
