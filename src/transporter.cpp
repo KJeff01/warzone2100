@@ -1150,6 +1150,8 @@ void transporterAddDroid(DROID *psTransporter, DROID *psDroidToAdd)
 	}
 	fpathActiveBackend().removeDroidData(psDroidToAdd->id);
 
+	triggerEvent(TRIGGER_TRANSPORTER_EMBARKED, psTransporter);
+
 	// This is called by droidRemove. But we still need to refresh after adding to the transporter group.
 	intRefreshScreen();
 }

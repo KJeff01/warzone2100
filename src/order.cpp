@@ -965,9 +965,6 @@ bool orderUpdateDroid(DROID *psDroid)
 					secondarySetStateWithoutMessage(psDroid, gameWorld.objects, DSO_RETURN_TO_LOC, DSS_NONE);
 					moveReallyStopDroid(psDroid);
 
-					// Fire off embark event
-					triggerEvent(TRIGGER_TRANSPORTER_EMBARKED, transporter);
-
 					/* We must add the droid to the transporter only *after*
 					* processing changing its orders (see above).
 					*/
