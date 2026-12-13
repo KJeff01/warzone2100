@@ -372,6 +372,8 @@ var __camPlayerTransports;
 var __camIncomingTransports;
 var __camTransporterQueue;
 var __camTransporterMessage;
+var __camTransporterSnapshot;
+var __camTransporterTimeSnapshot;
 
 //truck
 var __camTruckInfo;
