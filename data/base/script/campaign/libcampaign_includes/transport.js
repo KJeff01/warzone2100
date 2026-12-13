@@ -180,11 +180,17 @@ function __camTransporterReinforcementTimeUpdate(transporter)
 	{
 		return;
 	}
+	if (__camLZCompromisedTicker)
+	{
+		// Must return if compromised as otherwise updating the reinforcement time will override the compromised time display.
+		__camTransporterSnapshot = transporter;
+		return;
+	}
 	const cargoUnits = enumCargo(transporter);
 	const __CARGO_LENGTH = cargoUnits.length;
 	if (!__CARGO_LENGTH)
 	{
-		setReinforcementTime(0); // Player emptied the entire transporter interface.
+		setReinforcementTime(__camVictoryData.reinforcements, false);
 		return;
 	}
 	const __SCALE = 10000;
@@ -268,5 +274,6 @@ function __camTransporterReinforcementTimeUpdate(transporter)
     });
 	const __RESULT = Math.floor(Math.max(1, (__camVictoryData.reinforcements * complexity)) / (__CARGO_LENGTH * __SCALE));
 	const __FINAL_RESULT = Math.min(Math.max(__RESULT, __MIN_TIME), __MAX_TIME);
-	setReinforcementTime(__FINAL_RESULT);
+	__camTransporterTimeSnapshot = __FINAL_RESULT;
+	setReinforcementTime(__FINAL_RESULT, false);
 }

@@ -499,8 +499,19 @@ function __camVictoryOffworld()
 		camTrace("LZ clear");
 		const pos = camMakePos(lz);
 		playSound(cam_sounds.lz.LZClear, pos.x, pos.y, 0);
-		setReinforcementTime(__camVictoryData.reinforcements, false);
 		__camLZCompromisedTicker = 0;
+		if (!camDef(__camTransporterSnapshot))
+		{
+			// Standard case, this is now checked against a transport snapshot in case someone triggers reinforcement time updates mid-compromise.
+			// We also need to set against a time snapshot since multiple compromises in a row without triggering an update would revert to the base time.
+			setReinforcementTime((tweakOptions.changeReinforcementTimer && __camTransporterTimeSnapshot) ? __camTransporterTimeSnapshot : __camVictoryData.reinforcements, false);
+		}
+		if (camDef(__camTransporterSnapshot) && __camTransporterSnapshot && tweakOptions.changeReinforcementTimer)
+		{
+			// Handles a delayed UI update when someone updates the transporter contents mid-compromise without launching yet.
+			__camTransporterReinforcementTimeUpdate(__camTransporterSnapshot);
+			__camTransporterSnapshot = undefined;
+		}
 		if (__camRTLZTicker === 0)
 		{
 			camUnmarkTiles(lz);
