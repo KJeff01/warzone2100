@@ -172,6 +172,7 @@ function insaneSetupSpawns()
 
 function eventStartLevel()
 {
+	camSetExtraObjectiveMessage(_("Clear out the enemy to use this area as a safe haven from nuclear blast zones"));
 	camSetStandardWinLossConditions(CAM_VICTORY_OFFWORLD, cam_levels.betaEnd, {
 		area: "RTLZ",
 		reinforcements: camMinutesToSeconds(3),
