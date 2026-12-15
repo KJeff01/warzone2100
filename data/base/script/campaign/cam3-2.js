@@ -66,6 +66,7 @@ camAreaEvent("rescueTrigger", function(droid)
 camAreaEvent("phantomFacTrigger", function(droid)
 {
 	camPlayVideos([cam_sounds.incoming.incomingIntelligenceReport, {video: "MB3_2_MSG3", type: CAMP_MSG}]); //Warn about VTOLs.
+	camSetExtraObjectiveMessage(_("Team Alpha suggests bringing Anti-Aircraft units to help rescue them"));
 	queue("enableReinforcements", camSecondsToMilliseconds(5));
 	queue("vtolAttack", camChangeOnDiff(camMinutesToMilliseconds(2)));
 	if (camAllowInsaneSpawns())

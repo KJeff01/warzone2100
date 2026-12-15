@@ -246,8 +246,17 @@ function eventAttacked(victim, attacker)
 	}
 }
 
+function eventPickup(feature, droid)
+{
+	if (droid.player === CAM_HUMAN_PLAYER && feature.stattype === ARTIFACT)
+	{
+		camSetObjectiveState("cmd", "done");
+	}
+}
+
 function eventStartLevel()
 {
+	camSetExtraObjectiveMessage({id: "cmd", text: _("Intercept the shipment before the Commander escapes")});
 	camSetStandardWinLossConditions(CAM_VICTORY_OFFWORLD, cam_levels.beta5,{
 		area: "RTLZ",
 		message: "C22_LZ",

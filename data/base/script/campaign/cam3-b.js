@@ -267,6 +267,8 @@ function trapSprung()
 	setAlliance(MIS_GAMMA_PLAYER, CAM_HUMAN_PLAYER, false);
 	camPlayVideos({video: "MB3_B_MSG3", type: CAMP_MSG});
 	hackRemoveMessage("CM3B_GAMMABASE", PROX_MSG, CAM_HUMAN_PLAYER);
+	camSetObjectiveState("assist", "failed");
+	camSetExtraObjectiveMessage(_("Defeat the forces of NEXUS and the fallen team Gamma"));
 
 	camSetMissionTimer(camChangeOnDiff(camMinutesToSeconds(90)));
 	camCallOnce("activateNexusGroups");
@@ -309,6 +311,7 @@ function eventAttacked(victim, attacker)
 
 function eventStartLevel()
 {
+	camSetExtraObjectiveMessage({id: "assist", text: _("Assist team Gamma before they are overtaken by NEXUS"), marker: "CM3B_GAMMABASE"});
 	trapActive = false;
 	gammaAttackCount = 0;
 	truckLocCounter = 0;

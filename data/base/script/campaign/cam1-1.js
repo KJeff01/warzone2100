@@ -59,6 +59,7 @@ function eventPickup(feature, droid)
 	if (droid.player === CAM_HUMAN_PLAYER && feature.stattype === ARTIFACT)
 	{
 		hackRemoveMessage("C1-1_OBJ1", PROX_MSG, CAM_HUMAN_PLAYER);
+		camSetObjectiveState("ruins", "done");
 	}
 }
 
@@ -132,6 +133,7 @@ function blowupNonOriginalStructures()
 //Mission setup stuff
 function eventStartLevel()
 {
+	camSetExtraObjectiveMessage({id: "ruins", text: _("Use an assault force to explore nearby pre-collapse ruins"), marker: "C1-1_OBJ1"});
 	camSetStandardWinLossConditions(CAM_VICTORY_OFFWORLD, cam_levels.alpha4.pre, {
 		area: "RTLZ",
 		message: "C1-1_LZ",

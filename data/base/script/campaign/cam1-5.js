@@ -208,6 +208,7 @@ function camEnemyBaseEliminated_NPBaseGroup()
 
 function eventStartLevel()
 {
+	camSetExtraObjectiveMessage(_("Secure the area and recover the synaptic link technology held within the New Paradigm base"));
 	camSetStandardWinLossConditions(CAM_VICTORY_OFFWORLD, cam_levels.alpha10, {
 		area: "RTLZ",
 		message: "C1-5_LZ",

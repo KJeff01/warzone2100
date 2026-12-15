@@ -28,6 +28,7 @@ var NPDefenseGroup, NPScoutGroup, NPFactory;
 camAreaEvent("RemoveBeacon", function(droid)
 {
 	hackRemoveMessage("C1-3_OBJ1", PROX_MSG, CAM_HUMAN_PLAYER);
+	camSetObjectiveState("signals", "done");
 });
 
 camAreaEvent("NorthConvoyTrigger", function(droid)
@@ -216,6 +217,7 @@ function blowupSouthScavengerBase()
 
 function eventStartLevel()
 {
+	camSetExtraObjectiveMessage({id: "signals", text: _("Investigate the source of encoded signals coming from this area"), marker: "C1-3_OBJ1"});
 	camSetStandardWinLossConditions(CAM_VICTORY_OFFWORLD, cam_levels.alpha6, {
 		area: "RTLZ",
 		message: "C1-3_LZ",
