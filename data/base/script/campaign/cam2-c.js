@@ -329,6 +329,7 @@ function extraVictoryCondition()
 
 function eventStartLevel()
 {
+	camSetExtraObjectiveMessage(_("Discover the pre-collapse air base and recover the VTOL propulsion technology"));
 	camSetStandardWinLossConditions(CAM_VICTORY_STANDARD, cam_levels.beta6.pre, {
 		callback: "extraVictoryCondition"
 	});

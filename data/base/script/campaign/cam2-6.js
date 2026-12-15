@@ -64,6 +64,7 @@ camAreaEvent("factoryTriggerEast", function(droid)
 function camEnemyBaseEliminated_COUplinkBase()
 {
 	hackRemoveMessage("C26_OBJ1", PROX_MSG, CAM_HUMAN_PLAYER);
+	camSetObjectiveState("uplink", "done");
 }
 
 //Group together attack droids in this base that are not already in a group
@@ -189,6 +190,7 @@ function insaneRemoveExtraVtolPads()
 
 function eventStartLevel()
 {
+	camSetExtraObjectiveMessage({id: "uplink", text: _("Destroy the Uplink base NEXUS used to communicate with NASDA satellites"), marker: "C26_OBJ1"});
 	camSetStandardWinLossConditions(CAM_VICTORY_OFFWORLD, cam_levels.beta9.pre, {
 		area: "RTLZ",
 		message: "C26_LZ",

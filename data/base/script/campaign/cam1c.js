@@ -157,6 +157,16 @@ function camEnemyBaseEliminated_NPCentralFactory()
 	camEnableFactory("NPNorthFactory");
 }
 
+function camEnemyBaseEliminated_NPLZ1Group()
+{
+	camSetObjectiveState("lzBase", "done");
+}
+
+function camEnemyBaseEliminated_ScavCentralBaseGroup()
+{
+	camSetObjectiveState("precollapse", "done");
+}
+
 function getDroidsForNPLZ(args)
 {
 	const scouts = [ cTempl.nppod, cTempl.nphmg ];
@@ -185,6 +195,7 @@ function getDroidsForNPLZ(args)
 
 camAreaEvent("NPLZ1Trigger", function()
 {
+	camSetExtraObjectiveMessage({id: "lzBase", text: _("New Paradigm transports detected! Destroy landing zone bases to repel reinforcements"), marker: "C1C_LZ1"});
 	// Message4 here, Message3 for the second LZ, and
 	// please don't ask me why they did it this way
 	camPlayVideos({video: "MB1C4_MSG", type: MISS_MSG});
@@ -213,6 +224,7 @@ camAreaEvent("NPLZ2Trigger", function()
 	camPlayVideos({video: "MB1C3_MSG", type: MISS_MSG});
 	camDetectEnemyBase("NPLZ2Group");
 	camCallOnce("enableNorthScavFactory");
+	camSetExtraObjectiveMessage({id: "precollapse", text: _("The pre-collapse structure is close! Push your way into the base and secure the area"), marker: "C1C_BASE5"});
 
 	camSetBaseReinforcements("NPLZ2Group", camChangeOnDiff(camMinutesToMilliseconds(5)), "getDroidsForNPLZ",
 		CAM_REINFORCE_TRANSPORT, {
@@ -233,6 +245,7 @@ function insaneReinforcementSpawn()
 
 function eventStartLevel()
 {
+	camSetExtraObjectiveMessage(_("Defend against the New Paradigm and claim the technology from the pre-collapse structure before they get to it"));
 	camSetStandardWinLossConditions(CAM_VICTORY_STANDARD, cam_levels.alpha7);
 	const startPos = getObject("startPosition");
 	const lz = getObject("landingZone");

@@ -27,6 +27,7 @@ const mis_collectiveResClassic = [
 	"R-Wpn-RocketSlow-ROF03"
 ];
 const mis_vtolAppearPositions = ["vtolAppearPos1", "vtolAppearPos2"];
+var nuclearReactorID;
 
 camAreaEvent("factoryTrigger", function(droid)
 {
@@ -182,8 +183,17 @@ function insaneRemoveExtraVtolPads()
 	}
 }
 
+function eventDestroyed(obj)
+{
+	if (obj.player === CAM_THE_COLLECTIVE && obj.type === STRUCTURE && obj.id === nuclearReactorID)
+	{
+		camSetObjectiveState("react", "done");
+	}
+}
+
 function eventStartLevel()
 {
+	camSetExtraObjectiveMessage({id: "react", text: _("Destroy the Nuclear Reactor to deny The Collective its power"), marker: "C25_OBJ1"});
 	camSetStandardWinLossConditions(CAM_VICTORY_OFFWORLD, cam_levels.beta7.pre,{
 		area: "RTLZ",
 		message: "C25_LZ",
@@ -231,6 +241,8 @@ function eventStartLevel()
 			"COTankKillerHardpoint": { tech: "R-Wpn-RocketSlow-ROF02" },
 		});
 	}
+
+	nuclearReactorID = getObject("NuclearReactor").id;
 
 	if (!camAllowInsaneSpawns())
 	{
