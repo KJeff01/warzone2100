@@ -152,7 +152,7 @@ camAreaEvent("NPNorthFactoryTrigger", function()
 	camEnableFactory("NPNorthFactory");
 });
 
-function camEnemyBaseEliminated_NPCentralFactory()
+function camEnemyBaseEliminated_NPEastBaseGroup()
 {
 	camEnableFactory("NPNorthFactory");
 }
