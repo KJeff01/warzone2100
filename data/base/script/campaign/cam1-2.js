@@ -49,6 +49,7 @@ function camArtifactPickup_ScavLab()
 		templates: (!camClassicMode()) ? [ cTempl.trikeheavy, cTempl.blokeheavy, cTempl.buggyheavy, cTempl.bjeepheavy ] : [ cTempl.trike, cTempl.bloke, cTempl.buggy, cTempl.bjeep ]
 	});
 	camEnableFactory("WestFactory");
+	camSetObjectiveState("labObj", "done");
 }
 
 function camEnemyBaseDetected_NorthGroup()
@@ -74,6 +75,7 @@ function enableWestFactory()
 
 function eventStartLevel()
 {
+	camSetExtraObjectiveMessage({id: "labObj", text: _("Find and recover information within the Research Lab."), marker: "C1-2_OBJ1"});
 	camSetStandardWinLossConditions(CAM_VICTORY_OFFWORLD, cam_levels.alpha5.pre, {
 		area: "RTLZ",
 		message: "C1-2_LZ",

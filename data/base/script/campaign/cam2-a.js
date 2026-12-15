@@ -394,6 +394,7 @@ function eventStartLevel()
 
 	camSetStandardWinLossConditions(CAM_VICTORY_STANDARD, cam_levels.beta2.pre);
 	setReinforcementTime(LZ_COMPROMISED_TIME);
+	camSetExtraObjectiveMessage(_("Help Beta base survive the assault. Use Anti-Aircraft defenses to protect against VTOLs"));
 
 	centreView(startPos.x, startPos.y);
 	setNoGoArea(lz.x, lz.y, lz.x2, lz.y2, CAM_HUMAN_PLAYER);

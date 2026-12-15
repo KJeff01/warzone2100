@@ -165,6 +165,14 @@ function setupPatrols()
 	cyborgGroupPatrol();
 }
 
+function eventResearched(research, structure, player)
+{
+	if (player === CAM_HUMAN_PLAYER && research.name === "R-Vehicle-Prop-Hover")
+	{
+		camSetExtraObjectiveMessage(_("Hover propulsion can cross water which may bypass the New Paradigm's main defenses"));
+	}
+}
+
 function eventStartLevel()
 {
 	camSetStandardWinLossConditions(CAM_VICTORY_OFFWORLD, cam_levels.alphaEnd, {

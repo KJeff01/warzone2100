@@ -29,12 +29,9 @@ const mis_nexusResClassic = [
 
 function eventDestroyed(obj)
 {
-	if (obj.player === CAM_NEXUS && obj.type === STRUCTURE && obj.stattype === HQ)
-	{
-		camSetObjectiveState("hq", "done");
-	}
 	if (camGetNexusState() && obj.player === CAM_NEXUS && obj.type === STRUCTURE && obj.stattype === HQ)
 	{
+		camSetObjectiveState("hq", "done");
 		camSetNexusState(false);
 		removeTimer("nexusHackFeature");
 	}

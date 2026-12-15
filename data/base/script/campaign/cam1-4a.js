@@ -63,10 +63,13 @@ camAreaEvent("removeRedObjectiveBlip", function()
 {
 	hackRemoveMessage("C1-4_OBJ1", PROX_MSG, CAM_HUMAN_PLAYER); //Remove mission objective.
 	hackAddMessage("C1-4_LZ", PROX_MSG, CAM_HUMAN_PLAYER, false);
+	camSetObjectiveState("scout", "done");
+	camSetExtraObjectiveMessage({id: "reachedLZ", text: _("Proceed to the LZ East of your position"), marker: "C1-4_LZ"});
 });
 
 camAreaEvent("LandingZoneTrigger", function()
 {
+	camSetObjectiveState("reachedLZ", "done");
 	camPlayVideos([cam_sounds.incoming.incomingIntelligenceReport, {video: "SB1_4_B", type: MISS_MSG}]);
 	hackRemoveMessage("C1-4_LZ", PROX_MSG, CAM_HUMAN_PLAYER); //Remove LZ 2 blip.
 
@@ -197,6 +200,7 @@ function buildDefenses()
 
 function eventStartLevel()
 {
+	camSetExtraObjectiveMessage({id: "scout", text: _("Scout for, but do not engage, the New Paradigm at this time"), marker: "C1-4_OBJ1"});
 	camSetStandardWinLossConditions(CAM_VICTORY_OFFWORLD, cam_levels.alpha9.pre, {
 		area: "RTLZ",
 		message: "C1-4_LZ",

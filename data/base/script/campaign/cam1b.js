@@ -58,6 +58,10 @@ function eventDestroyed(obj)
 		camUnmarkTiles("NPSensorTurn");
 		camUnmarkTiles("NPSensorRemove");
 	}
+	else if (obj.player === CAM_SCAV_7 && obj.type === STRUCTURE && obj.stattype === POWER_GEN)
+	{
+		camSetObjectiveState("pwrgen", "done");
+	}
 }
 
 camAreaEvent("NPSensorTurn", function(droid)
@@ -95,6 +99,7 @@ function insaneReinforcementSpawn()
 function eventStartLevel()
 {
 	camSetStandardWinLossConditions(CAM_VICTORY_STANDARD, cam_levels.alpha3.pre);
+	camSetExtraObjectiveMessage({id: "pwrgen", text: _("Discover the source of the power surge"), marker: "C1B_BASE2"});
 	const startPos = getObject("startPosition");
 	const lz = getObject("landingZone");
 	centreView(startPos.x, startPos.y);

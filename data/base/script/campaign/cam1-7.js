@@ -103,6 +103,8 @@ function eventTransporterLanded(transport)
 {
 	if (transport.player === CAM_NEW_PARADIGM && enemyHasArtifact)
 	{
+		camSetObjectiveState("pickup", "failed");
+		camSetExtraObjectiveMessage(_("Mission failure, the New Paradigm flew off with the artifact"));
 		enemyStoleArtifact = true;
 		const crew = enumRange(transport.x, transport.y, 6, CAM_NEW_PARADIGM, false).filter((obj) => (
 			obj.type === DROID && obj.group === artiGroup
@@ -250,6 +252,7 @@ function eventPickup(feature, droid)
 			}
 			enemyHasArtifact = false;
 			camCallOnce("removeCanyonBlip");
+			camSetObjectiveState("pickup", "done");
 		}
 	}
 }
@@ -263,6 +266,7 @@ function startArtifactCollection()
 function eventStartLevel()
 {
 	camSetExtraObjectiveMessage(_("Destroy all New Paradigm units"));
+	camSetExtraObjectiveMessage({id: "pickup", text: _("A New Paradigm convoy is search for the artifact. Do not let them take it to their LZ"), marker: "C1-7_LZ2"});
 
 	enemyHasArtifact = false;
 	enemyStoleArtifact = false;
