@@ -194,9 +194,12 @@ function __camTransporterReinforcementTimeUpdate(transporter)
 		return;
 	}
 	const __SCALE = 10000;
-	const __CARGO_FACTOR = 200;
+	const __CARGO_FACTOR = 200; // Adjust to change the time gap between subsequent units in the cargo load.
+	const __CARGO_SIZE_PENALTY = (__CARGO_FACTOR * __CARGO_LENGTH); // Larger cargo sizes spread out the timer a bit.
 	const __MIN_TIME = 10; // Transporter will appear on map when less than ten seconds are remaining.
 	const __MAX_TIME = __camVictoryData.reinforcements * 1.5;
+	// Weight overall impacts baseline complexity scores.
+	// Tier controls how much propulsions matter on the body (Tracked vs Wheels on Heavy body is much more sensitive to propulsion than Light body).
 	const bodyWeights = [
 		{statName: "CyborgLightBody", weight: 100, tier: 2000}, // Cyborg
 		{statName: "Body4ABT", weight: 200, tier: 2000}, // Bug
@@ -217,14 +220,14 @@ function __camTransporterReinforcementTimeUpdate(transporter)
 		{statName: "wheeled", weight: 0},
 		{statName: "hover", weight: 800},
 		{statName: "HalfTrack", weight: 1500},
-		{statName: "V-Tol", weight: 2300},
+		{statName: "V-Tol", weight: 2100},
 		{statName: "tracked", weight: 3500},
 	];
 	let complexity = 0;
 	const __EXTRA_UNITS = Math.min(__CARGO_LENGTH - 1, 4);
-	const __SMALL_LOAD_DILUTION = 7000 + (__EXTRA_UNITS * 750);
+	const __SMALL_LOAD_DILUTION = 7000 + (__EXTRA_UNITS * 750); // Reduces impact of heavier units with small loadouts.
 	const __DEFAULT_WEIGHT = 0;
-    cargoUnits.forEach(unit => {
+	cargoUnits.forEach((unit) => {
 		let bodyWeight =  __DEFAULT_WEIGHT;
 		let tierWeight =  __DEFAULT_WEIGHT;
 		let propWeight =  __DEFAULT_WEIGHT;
@@ -268,12 +271,12 @@ function __camTransporterReinforcementTimeUpdate(transporter)
 		}
 		const __ADJUSTED_BODY_WEIGHT = Math.floor((bodyWeight * __SMALL_LOAD_DILUTION) / __SCALE);
 		const __PROPULSION_TIERED_WEIGHT = Math.floor(Math.max(1, (propWeight * tierWeight)) / __SCALE);
-		const __CARGO_SIZE_PENALTY = (__CARGO_FACTOR * __CARGO_LENGTH);
 		const __BASE_COMPLEXITY = Math.max(0, __ADJUSTED_BODY_WEIGHT + __PROPULSION_TIERED_WEIGHT + __CARGO_SIZE_PENALTY);
 		complexity += Math.floor((__BASE_COMPLEXITY * rookieReduction) / __SCALE);
     });
+	// Time gets scaled on the complexity of the entire cargo loadout against size.
 	const __RESULT = Math.floor(Math.max(1, (__camVictoryData.reinforcements * complexity)) / (__CARGO_LENGTH * __SCALE));
-	const __FINAL_RESULT = Math.min(Math.max(__RESULT, __MIN_TIME), __MAX_TIME);
+	const __FINAL_RESULT = Math.min(Math.max(__RESULT, __MIN_TIME), __MAX_TIME); // Check if within the minimum or maximum time.
 	__camTransporterTimeSnapshot = __FINAL_RESULT;
 	setReinforcementTime(__FINAL_RESULT, false);
 }
