@@ -266,7 +266,7 @@ function startArtifactCollection()
 function eventStartLevel()
 {
 	camSetExtraObjectiveMessage(_("Destroy all New Paradigm units"));
-	camSetExtraObjectiveMessage({id: "pickup", text: _("A New Paradigm convoy is search for the artifact. Do not let them take it to their LZ"), marker: "C1-7_LZ2"});
+	camSetExtraObjectiveMessage({id: "pickup", text: _("Prevent the New Paradigm convoy recovering technology"), marker: "C1-7_LZ2"});
 
 	enemyHasArtifact = false;
 	enemyStoleArtifact = false;
