@@ -21,7 +21,7 @@ function eventChat(from, to, message)
 function resPowModVideo()
 {
 	powModVideoPlayed = true;
-	camSetExtraObjectiveMessage({id: "pwrModule", text: _("Research and build a power module onto a power generator")});
+	camSetExtraObjectiveMessage({id: "pwrModule", text: _("Build a module on a power generator")});
 	camPlayVideos({video: "MB1_B2_MSG", type: MISS_MSG});
 }
 

@@ -133,7 +133,7 @@ function blowupNonOriginalStructures()
 //Mission setup stuff
 function eventStartLevel()
 {
-	camSetExtraObjectiveMessage({id: "ruins", text: _("Use an assault force to explore nearby pre-collapse ruins"), marker: "C1-1_OBJ1"});
+	camSetExtraObjectiveMessage({id: "ruins", text: _("Explore nearby pre-collapse ruins"), marker: "C1-1_OBJ1"});
 	camSetStandardWinLossConditions(CAM_VICTORY_OFFWORLD, cam_levels.alpha4.pre, {
 		area: "RTLZ",
 		message: "C1-1_LZ",

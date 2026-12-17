@@ -75,7 +75,7 @@ function enableWestFactory()
 
 function eventStartLevel()
 {
-	camSetExtraObjectiveMessage({id: "labObj", text: _("Find and recover information within the Research Lab."), marker: "C1-2_OBJ1"});
+	camSetExtraObjectiveMessage({id: "labObj", text: _("Investigate the Research Lab"), marker: "C1-2_OBJ1"});
 	camSetStandardWinLossConditions(CAM_VICTORY_OFFWORLD, cam_levels.alpha5.pre, {
 		area: "RTLZ",
 		message: "C1-2_LZ",

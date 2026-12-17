@@ -217,7 +217,7 @@ function eventStartLevel()
 	const lz = getObject("landingZone");
 
 	camSetStandardWinLossConditions(CAM_VICTORY_STANDARD, cam_levels.alpha2);
-	camSetExtraObjectiveMessage(_("Search for evidence of a pre-collapse structure containing advanced neural synapse technology"));
+	camSetExtraObjectiveMessage(_("Search for a pre-collapse structure containing neural synapse technology"));
 
 	centreView(startPos.x, startPos.y);
 	setNoGoArea(lz.x, lz.y, lz.x2, lz.y2, CAM_HUMAN_PLAYER);

@@ -169,7 +169,7 @@ function eventResearched(research, structure, player)
 {
 	if (player === CAM_HUMAN_PLAYER && research.name === "R-Vehicle-Prop-Hover")
 	{
-		camSetExtraObjectiveMessage(_("Hover propulsion can cross water which may bypass the New Paradigm's main defenses"));
+		camSetExtraObjectiveMessage(_("Hover propulsion may bypass the New Paradigm's main defenses"));
 	}
 }
 
