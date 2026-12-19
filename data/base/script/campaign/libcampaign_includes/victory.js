@@ -149,8 +149,8 @@ function camCheckExtraObjective()
 //;;
 //;; Message(s) the mission script can set to further explain specific victory conditions: the mission's own objectives,
 //;; listed before the library's (see `setObjective()`). Allows a single string or an array of strings. An item can
-//;; also be an object `{id, text, marker}`, where `id` names it for `camSetObjectiveState()`, and `marker` names the
-//;; proximity message that shows where it's done.
+//;; also be an object `{id, text, marker, primary}`, where `id` names it for `camSetObjectiveState()`, `marker` names
+//;; the proximity message that shows where it's done, and `primary: false` makes it a secondary objective.
 //;;
 //;; @param {string|Object|Object[]} message
 //;; @returns {void}
@@ -596,6 +596,10 @@ function __camUpdateObjectives(won)
 		if (camDef(item.marker))
 		{
 			options.marker = item.marker;
+		}
+		if (camDef(item.primary))
+		{
+			options.primary = item.primary;
 		}
 		if (camDef(item.id) && camDef(__camObjectiveStates) && camDef(__camObjectiveStates[item.id]))
 		{
