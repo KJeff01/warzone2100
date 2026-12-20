@@ -104,7 +104,7 @@ function eventTransporterLanded(transport)
 	if (transport.player === CAM_NEW_PARADIGM && enemyHasArtifact)
 	{
 		camSetObjectiveState("pickup", "failed");
-		camSetExtraObjectiveMessage(_("Mission failure, the New Paradigm flew off with the artifact"));
+		camSetExtraObjectiveMessage(_("The New Paradigm flew off with the artifact"));
 		enemyStoleArtifact = true;
 		const crew = enumRange(transport.x, transport.y, 6, CAM_NEW_PARADIGM, false).filter((obj) => (
 			obj.type === DROID && obj.group === artiGroup
@@ -231,6 +231,7 @@ function extraVictory()
 
 	if (!enumDroid(CAM_NEW_PARADIGM).length)
 	{
+		camSetObjectiveState("wincon", "done");
 		return true;
 	}
 }
@@ -265,8 +266,9 @@ function startArtifactCollection()
 //Mission setup stuff
 function eventStartLevel()
 {
-	camSetExtraObjectiveMessage(_("Destroy all New Paradigm units"));
-	camSetExtraObjectiveMessage({id: "pickup", text: _("Prevent the New Paradigm convoy recovering technology"), marker: "C1-7_LZ2"});
+	const VIC_MSG_ONE = {id: "wincon", message: _("Destroy all New Paradigm units")};
+	const VIC_MSG_TWO = {id: "pickup", text: _("Prevent the convoy from recovering technology"), marker: "C1-7_LZ2"}
+	camSetExtraObjectiveMessage([VIC_MSG_ONE, VIC_MSG_TWO]);
 
 	enemyHasArtifact = false;
 	enemyStoleArtifact = false;

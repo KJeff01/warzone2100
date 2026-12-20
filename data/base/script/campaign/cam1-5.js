@@ -206,9 +206,17 @@ function camEnemyBaseEliminated_NPBaseGroup()
 	);
 }
 
+function eventDestroyed(object)
+{
+	if (object.player === CAM_NEW_PARADIGM && object.type === STRUCTURE && object.stattype === RESEARCH_LAB)
+	{
+		camSetObjectiveState("synaptic", "done");
+	}
+}
+
 function eventStartLevel()
 {
-	camSetExtraObjectiveMessage(_("Secure the area and recover the synaptic link technology"));
+	camSetExtraObjectiveMessage({id: "synaptic", message: _("Find where the synaptic link technology is located")});
 	camSetStandardWinLossConditions(CAM_VICTORY_OFFWORLD, cam_levels.alpha10, {
 		area: "RTLZ",
 		message: "C1-5_LZ",

@@ -35,7 +35,7 @@ const mis_collectiveResClassic = [
 //by destroying the air base or crossing the base3Trigger area.
 function videoTrigger()
 {
-	camSetExtraObjectiveMessage(_("Rescue the civilians from The Collective before too many are captured"));
+	camSetExtraObjectiveMessage(_("Rescue captured civilians from The Collective"));
 
 	camSetMissionTimer(getMissionTime() + camChangeOnDiff(camMinutesToSeconds(30)));
 	setTimer("civilianOrders", camSecondsToMilliseconds(2));

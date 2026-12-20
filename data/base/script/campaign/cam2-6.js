@@ -190,7 +190,7 @@ function insaneRemoveExtraVtolPads()
 
 function eventStartLevel()
 {
-	camSetExtraObjectiveMessage({id: "uplink", text: _("Destroy the Uplink base NEXUS used to communicate with NASDA satellites"), marker: "C26_OBJ1"});
+	camSetExtraObjectiveMessage({id: "uplink", text: _("Destroy the Uplink base to stop communications with NASDA satellites"), marker: "C26_OBJ1"});
 	camSetStandardWinLossConditions(CAM_VICTORY_OFFWORLD, cam_levels.beta9.pre, {
 		area: "RTLZ",
 		message: "C26_LZ",
