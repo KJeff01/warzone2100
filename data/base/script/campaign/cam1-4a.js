@@ -200,7 +200,7 @@ function buildDefenses()
 
 function eventStartLevel()
 {
-	camSetExtraObjectiveMessage({id: "scout", text: _("Scout for, but do not engage, the New Paradigm at this time"), marker: "C1-4_OBJ1"});
+	camSetExtraObjectiveMessage({id: "scout", text: _("Use stealth to avoid detection from the New Paradigm"), marker: "C1-4_OBJ1"});
 	camSetStandardWinLossConditions(CAM_VICTORY_OFFWORLD, cam_levels.alpha9.pre, {
 		area: "RTLZ",
 		message: "C1-4_LZ",

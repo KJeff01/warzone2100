@@ -181,7 +181,7 @@ function insaneSetupSpawns()
 
 function eventStartLevel()
 {
-	camSetExtraObjectiveMessage(_("Destroy SAM sites blocking the evacuation path to the nearest safe point"));
+	camSetExtraObjectiveMessage(_("Destroy SAM site bases blocking the evacuation path"));
 	camSetStandardWinLossConditions(CAM_VICTORY_OFFWORLD, cam_levels.beta10.pre, {
 		eliminateBases: true,
 		area: "RTLZ",
