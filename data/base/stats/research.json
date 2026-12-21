@@ -5380,7 +5380,7 @@
 		"id": "R-Wpn-Cannon-Heavy-Splash03",
 		"name": "Heavy Cannon High-Yield Explosives Mk3",
 		"requiredResearch": [
-			"R-Wpn-Cannon-Damage07",
+			"R-Wpn-Cannon-Damage08",
 			"R-Wpn-Cannon-Heavy-Splash02"
 		],
 		"researchPoints": 8400,
@@ -5418,8 +5418,7 @@
 		"msgName": "RES_W_CN_RAD1",
 		"name": "Heavy Cannon Blast Area Expansion",
 		"requiredResearch": [
-			"R-Wpn-Cannon-Heavy-Splash03",
-			"R-Wpn-Cannon-Damage08"
+			"R-Wpn-Cannon-Heavy-Splash01"
 		],
 		"researchPoints": 7200,
 		"researchPower": 225,
