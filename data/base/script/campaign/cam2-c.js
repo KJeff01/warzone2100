@@ -35,7 +35,7 @@ const mis_collectiveResClassic = [
 //by destroying the air base or crossing the base3Trigger area.
 function videoTrigger()
 {
-	camSetExtraObjectiveMessage(_("Rescue captured civilians from The Collective"));
+	camSetExtraObjectiveMessage({id: "civs", text: _("Rescue captured civilians from The Collective"), marker: "C2C_BASE3"});
 
 	camSetMissionTimer(getMissionTime() + camChangeOnDiff(camMinutesToSeconds(30)));
 	setTimer("civilianOrders", camSecondsToMilliseconds(2));
@@ -215,6 +215,7 @@ function captureCivilians()
 	}
 	else
 	{
+		camSetObjectiveState("civs", "done");
 		removeTimer("captureCivilians");
 	}
 }
@@ -329,7 +330,6 @@ function extraVictoryCondition()
 
 function eventStartLevel()
 {
-	camSetExtraObjectiveMessage(_("Discover the pre-collapse air base and recover the VTOL propulsion technology"));
 	camSetStandardWinLossConditions(CAM_VICTORY_STANDARD, cam_levels.beta6.pre, {
 		callback: "extraVictoryCondition"
 	});
