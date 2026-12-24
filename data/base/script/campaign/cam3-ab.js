@@ -14,6 +14,8 @@ const mis_nexusRes = [
 	"R-Wpn-Rail-Damage01", "R-Wpn-Rail-ROF01", "R-Wpn-Rail-Accuracy01",
 	"R-Wpn-Energy-Damage03", "R-Wpn-Energy-ROF03", "R-Wpn-Energy-Accuracy01",
 	"R-Wpn-AAGun-Accuracy03", "R-Wpn-Howitzer-Accuracy03", "R-Sys-NEXUSsensor",
+	"R-Wpn-Cannon-Heavy-Splash03", "R-Wpn-Cannon-Heavy-Radius01",
+	"R-Wpn-Mini-Rocket-Artillery-ROF03",
 ];
 const mis_nexusResClassic = [
 	"R-Defense-WallUpgrade09", "R-Struc-Materials09", "R-Struc-Factory-Upgrade06",
